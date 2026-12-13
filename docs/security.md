@@ -16,10 +16,10 @@ Use a unique 64-character lowercase hexadecimal PSK for every host. Do not put p
 
 ## Package and platform boundary
 
-The role supports SELinux-enforcing Rocky Linux 10. It delegates repository, package, Agent 2 configuration, PSK-file permissions, service, and handlers to pinned `community.zabbix` roles. A narrow local adapter supplies audited EL10 SELinux policy dependencies missing from the pinned upstream path. Package EVRs and signing-key identities are checked explicitly.
+The role supports SELinux-enforcing Rocky Linux 9 on x86_64 plus its existing Rocky Linux 10 platform scope. It delegates repository, Agent 2 configuration, PSK-file permissions, service, and handlers to pinned `community.zabbix` roles. Rocky 9 validates and imports the checksum- and fingerprint-pinned official RPM signing key, downloads two exact HTTPS RPM URLs with pinned SHA-256 digests, and requires cryptographic signature, exact EVR, and RSA-header-key verification. One local DNF transaction installs those exact downloaded Agent2 and policy files, with dependency resolution restricted to approved BaseOS, AppStream, and Zabbix repositories; installed EVRs and signing-key identities are verified before cleanup and upstream configuration. This audits RPM payload signatures, not detached repository metadata signatures. A narrow local adapter supplies audited EL10 SELinux policy dependencies missing from the pinned upstream path.
 
 The role rejects check mode because its composed installer and readiness checks are not check-mode safe. Use validation-only mode for non-mutating input checks.
 
 ## Operational expectations
 
-Before production use, test against a disposable Rocky Linux 10 VM. Confirm exact listener ownership, firewall runtime and permanent state, encrypted polling, idempotence, and reboot persistence. See [Testing and production verification](testing.md).
+Before production use, test against a disposable VM of the exact supported Rocky major. Confirm exact listener ownership, firewall runtime and permanent state, encrypted polling, idempotence, and reboot persistence. See [Testing and production verification](testing.md).

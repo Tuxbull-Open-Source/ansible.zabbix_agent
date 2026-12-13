@@ -9,13 +9,13 @@ python3 tests/run.py
 git diff --check
 ```
 
-The harness verifies protected dispatcher hashes, YAML syntax, collection locks and checksums, ordering, passive-only rendering, secret and proxy containment, firewall query semantics, PSK marker policy, and API create/update/refusal paths against a local fake Zabbix 8 JSON-RPC server.
+The harness verifies protected dispatcher hashes, YAML syntax, collection locks and checksums, Rocky 9 x86_64 validation without narrowing Rocky 10, audited per-major pins, exact-local-path EL9 transaction and approved-repository contracts, audit/install/installed-verification/upstream ordering, passive-only rendering, secret and proxy containment, firewall query semantics, PSK marker policy, and API create/update/refusal paths against a local fake Zabbix 8 JSON-RPC server. A narrow executable harness runs the production RPM signature and cleanup tasks through controlled commands and covers valid artifacts, corrupt signatures, a wrong signing key, and cleanup failure/primary-failure precedence.
 
 These tests do not install packages or perform a live converge.
 
 ## Production qualification
 
-Use an authorized disposable Rocky Linux 10 VM, never the controller. Complete all of these checks before relying on the role:
+Use an authorized disposable Rocky Linux 9 x86_64 VM or a Rocky Linux 10 VM within the existing supported scope, matching the intended target major and never the controller. Complete all of these checks before relying on the role:
 
 1. Run a clean first converge.
 2. Run a second converge and require `changed=0`.

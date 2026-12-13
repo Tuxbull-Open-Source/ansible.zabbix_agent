@@ -1,0 +1,7 @@
+[zabbix]
+baseurl = https://repo.zabbix.com/zabbix/8.0/stable/rocky/9/$basearch/
+gpgcheck = 1
+gpgkey = file:///etc/pki/rpm-gpg/RPM-GPG-KEY-ZABBIX-B5333005
+name = Zabbix Official Repository - $basearch
+priority = 99
+sslverify = 1

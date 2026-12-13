@@ -2,7 +2,7 @@
 
 [![Role tests](https://github.com/Tuxbull-Open-Source/ansible.zabbix_agent/actions/workflows/tests.yml/badge.svg)](https://github.com/Tuxbull-Open-Source/ansible.zabbix_agent/actions/workflows/tests.yml)
 
-Installs and securely onboards Zabbix Agent 2 on Rocky Linux 10. The role configures a passive-only, PSK-protected agent, restricts port `10050/tcp` to one Zabbix server, and registers the host through that server's local Zabbix API.
+Installs and securely onboards Zabbix Agent 2 on Rocky Linux 9 x86_64 and supported Rocky Linux 10 targets. The role configures a passive-only, PSK-protected agent, restricts port `10050/tcp` to one Zabbix server, and registers the host through that server's local Zabbix API.
 
 Existing `zabbix_onboarding_*` variable names are intentionally retained for compatibility.
 
@@ -16,7 +16,7 @@ Existing `zabbix_onboarding_*` variable names are intentionally retained for com
 ## Requirements
 
 - Ansible Core 2.15 or newer on the controller.
-- A Rocky Linux 10 target with SELinux enforcing and `firewalld` already active.
+- A Rocky Linux 9 x86_64 or supported Rocky Linux 10 target with SELinux enforcing and `firewalld` already active.
 - SSH and privilege escalation access to the target.
 - An existing Zabbix 8.0 server that can reach the target management address.
 - SSH access from the controller to the Zabbix server. API calls are delegated there and use its loopback endpoint.
@@ -55,8 +55,9 @@ ansible-galaxy collection install -r examples/basic/requirements.yml
 | `zabbix_onboarding_psk_version` | Positive integer string; start with `"1"` and increment for every PSK or PSK-identity rotation |
 
 See [`defaults/main.yml`](defaults/main.yml) for optional host identity, API
-settings, package pins, and adoption controls. The host group and template names
-are fixed for this validated role release.
+settings and adoption controls. Package release variables remain public for
+compatibility but are fixed to audited per-major values; mismatched overrides
+are rejected. The host group and template names are also fixed.
 
 ## Minimal example
 
@@ -136,7 +137,7 @@ The Zabbix API cannot return a write-only PSK. The role therefore tracks its ver
 
 ## Scope and limitations
 
-- Supports Rocky Linux 10 only.
+- Supports Rocky Linux 9 on x86_64 plus the existing Rocky Linux 10 platform scope.
 - Configures passive checks only; `ServerActive` is disabled.
 - Manages one exact `/32` source rule for port `10050/tcp`; it refuses broad exposure.
 - Requires an already-active firewall and existing Zabbix group/template objects.
