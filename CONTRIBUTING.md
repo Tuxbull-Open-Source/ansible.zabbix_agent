@@ -19,4 +19,6 @@ Changes to `tasks/main.yml` or `tasks/include-file.yml` belong in
 first. Those files are protected by exact hashes in this role.
 
 Live package and service testing must use an authorized disposable Rocky Linux
-10 system. Never run a service installation test on the Ansible controller.
+9 x86_64 VM or Rocky Linux 10 VM within the existing supported scope whose major
+exactly matches the intended target. Never run a service installation test on
+the Ansible controller.

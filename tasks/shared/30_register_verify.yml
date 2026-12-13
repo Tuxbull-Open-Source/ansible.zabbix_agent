@@ -68,6 +68,9 @@
           - _zabbix_onboarding_discovery.results[1].json.result | length == 1
           - _zabbix_onboarding_discovery.results[1].json.result[0].name == zabbix_onboarding_host_group
           - _zabbix_onboarding_discovery.results[2].json.result | length <= 1
+          - _zabbix_onboarding_discovery.results[2].json.result | length == 0 or _zabbix_onboarding_discovery.results[2].json.result[0].interfaces | length == 1
+          - _zabbix_onboarding_discovery.results[2].json.result | length == 0 or _zabbix_onboarding_discovery.results[2].json.result[0].interfaces[0].interfaceid is defined
+          - _zabbix_onboarding_discovery.results[2].json.result | length == 0 or _zabbix_onboarding_discovery.results[2].json.result[0].interfaces[0].interfaceid | string | length > 0
 
     - name: Store resolved API state
       ansible.builtin.set_fact:
@@ -152,6 +155,18 @@
           } }}
       when: _zabbix_onboarding_existing | length == 1
 
+    - name: Build existing-host update state with preserved interface identity
+      ansible.builtin.set_fact:
+        _zabbix_onboarding_desired_update_readable: >-
+          {{ _zabbix_onboarding_desired_readable | combine({
+            'interfaces': [
+              _zabbix_onboarding_desired_readable.interfaces[0] | combine({
+                'interfaceid': _zabbix_onboarding_existing[0].interfaces[0].interfaceid | string
+              })
+            ]
+          }) }}
+      when: _zabbix_onboarding_existing | length == 1
+
     - name: Decide whether update and PSK rotation are required
       ansible.builtin.set_fact:
         _zabbix_onboarding_version_changed: >-
@@ -201,7 +216,7 @@
           jsonrpc: "2.0"
           method: host.update
           params: >-
-            {{ _zabbix_onboarding_desired_readable |
+            {{ _zabbix_onboarding_desired_update_readable |
                combine({'hostid': _zabbix_onboarding_existing[0].hostid}) |
                combine(((_zabbix_onboarding_version_changed or _zabbix_onboarding_adopting) |
                         ternary(_zabbix_onboarding_desired_secret, {}))) }}

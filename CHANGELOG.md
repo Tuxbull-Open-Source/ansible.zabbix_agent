@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Add audited Rocky Linux 9 x86_64 support with the official Rocky repository,
+  exact Agent2/policy RPM digests and EVRs, normal upstream EL9 SELinux handling,
+  and the same fail-closed firewall, passive-only PSK, API, and verification policy.
+- Validate fixed per-major package pins while preserving the public
+  `zabbix_onboarding_*` compatibility API and existing Rocky 10 values.
 - Publish the role as `tuxbull.zabbix_agent` from repository
   `ansible.zabbix_agent`, while retaining the `zabbix_onboarding_*` variable API.
 - Derive the role from template revision

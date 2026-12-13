@@ -28,7 +28,11 @@ def public_host(host):
     result = {k: v for k, v in host.items() if k not in ('tls_psk', 'tls_psk_identity', 'groups', 'templates')}
     result['hostgroups'] = [{'groupid': str(x['groupid']), 'name': 'Linux servers'} for x in host.get('groups', [])]
     result['parentTemplates'] = [{'templateid': str(x['templateid']), 'host': 'Linux by Zabbix agent'} for x in host.get('templates', [])]
-    result['interfaces'] = [dict({'interfaceid': str(20000 + i)}, **{k: (str(v) if k in ('type', 'main', 'useip', 'port') else v) for k, v in x.items()}) for i, x in enumerate(host.get('interfaces', []))]
+    result['interfaces'] = [dict(
+        {k: (str(v) if k in ('type', 'main', 'useip', 'port') else v)
+         for k, v in x.items()},
+        interfaceid=str(x.get('interfaceid', 20000 + i)),
+    ) for i, x in enumerate(host.get('interfaces', []))]
     for key in ('hostid', 'status', 'monitored_by', 'tls_accept', 'tls_connect'):
         if key in result:
             result[key] = str(result[key])
@@ -76,6 +80,18 @@ class Handler(BaseHTTPRequestHandler):
                 elif method == 'host.update':
                     if state['host'] is None or str(params.get('hostid')) != str(state['host']['hostid']):
                         raise ValueError('bad hostid')
+                    if 'interfaces' in params:
+                        existing_ids = {
+                            interface['interfaceid']
+                            for interface in public_host(state['host'])['interfaces']
+                        }
+                        supplied_ids = {
+                            str(interface['interfaceid'])
+                            for interface in params['interfaces']
+                            if 'interfaceid' in interface
+                        }
+                        if supplied_ids != existing_ids:
+                            raise ValueError('Interface is linked to item "Number of processes"')
                     state['host'].update(params)
                     save(state)
                     result = {'hostids': [str(state['host']['hostid'])]}

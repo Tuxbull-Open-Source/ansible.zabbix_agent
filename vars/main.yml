@@ -1,6 +1,16 @@
 ---
 _zabbix_onboarding_supported_distribution: Rocky
-_zabbix_onboarding_supported_major: "10"
+_zabbix_onboarding_supported_majors: ["9", "10"]
+_zabbix_onboarding_release_pins:
+  "9":
+    agent_release: 0-release1.el9
+    agent_evr: 2:8.0.0-release1.el9
+    zabbix_selinux_policy_evr: 2:8.0.0-release1.el9
+  "10":
+    agent_release: 0-release1.el10
+    agent_evr: 2:8.0.0-release1.el10
+    selinux_policy_targeted_extra_evr: 42.1.27-2.el10_3.2
+    zabbix_selinux_policy_evr: 2:8.0.0-release1.el10
 _zabbix_onboarding_managed_tag: managed-by
 _zabbix_onboarding_managed_tag_value: zabbix-agent-onboarding
 _zabbix_onboarding_psk_version_tag: zabbix-psk-version
